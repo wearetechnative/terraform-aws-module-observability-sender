@@ -55,10 +55,11 @@ def GetRunningInstances():
 def GetRunningDBInstances():
 
     get_running_db_instances = rds.describe_db_instances()
-    RunningDBInstances       = []
+    RunningDBInstances = []
 
     for db_instance in get_running_db_instances["DBInstances"]:
-        RunningDBInstances.append(db_instance["DBInstanceIdentifier"])
+        if db_instance["DBInstanceStatus"] != "stopped":
+            RunningDBInstances.append(db_instance["DBInstanceIdentifier"])
 
     return RunningDBInstances
 
