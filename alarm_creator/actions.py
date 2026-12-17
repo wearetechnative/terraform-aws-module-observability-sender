@@ -58,7 +58,8 @@ def GetRunningDBInstances():
     RunningDBInstances       = []
 
     for db_instance in get_running_db_instances["DBInstances"]:
-        RunningDBInstances.append(db_instance["DBInstanceIdentifier"])
+        if db_instance["DBInstanceStatus"] != "stopped":
+            RunningDBInstances.append(db_instance["DBInstanceIdentifier"])
 
     return RunningDBInstances
 
